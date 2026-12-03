@@ -1,34 +1,25 @@
 /* ===========================
-   🔹 BLOG DETAIL SPECIFIC STYLES
+   BLOG DETAIL SPECIFIC STYLES
    (Layout handled by global style.css)
 =========================== */
 
-/* Tweaks for the 'container' on this specific page */
+/* --- Page Container & Card Wrapper --- */
 #detail-page-container {
     width: 80%;
-    /* Reduced from 900px for a sleeker, more readable width */
-    margin-top: 30px !important;
-    margin-bottom: 30px !important;
+    margin-block: 30px !important;
 }
 
-/* Tweaks for the 'section' wrapper to match Blog/Home cards */
 .detail-content-wrapper {
     background: rgba(10, 16, 30, 0.6);
-    /* Subtle dark background for the card */
     border: 1px solid rgba(0, 200, 255, 0.15);
-    /* Neon cyan border tint */
     border-radius: 12px;
-    /* Rounded corners matching other site cards */
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-    /* Subtle depth */
     padding: 30px 40px !important;
-    /* Tighter padding so it doesn't look empty */
 }
 
-/* Header Area */
+/* --- Header & Meta --- */
 .detail-header {
     border-bottom: 1px solid rgba(0, 200, 255, 0.15);
-    /* Match wrapper border */
     padding-bottom: 15px;
     margin-bottom: 20px;
 }
@@ -47,7 +38,6 @@
     margin-right: 5px;
 }
 
-/* Badge Styles (Reused) */
 .blog-category {
     background: rgba(255, 67, 197, 0.15);
     color: var(--magenta);
@@ -64,95 +54,67 @@
     border-color: var(--cyan);
 }
 
-/* Typography */
 .detail-title {
     color: var(--cyan);
     font-size: 1.6rem;
-    /* Scaled down from 2rem to look less bulky */
     font-weight: 700;
     line-height: 1.3;
     margin-top: 5px;
     text-align: left;
 }
 
+/* --- Body Typography, Media & Lists --- */
 .detail-body-text {
     color: var(--text-light);
-    /* Brighter text for reading */
     font-size: 0.95rem;
-    /* Scaled down slightly for a tighter read */
     line-height: 1.7;
-    /* Relaxed line-height */
     text-align: justify;
     text-justify: inter-word;
     margin-bottom: 25px;
 }
 
-/* Back Button Footer Area */
-.detail-footer {
-    border-top: 1px solid rgba(0, 200, 255, 0.15);
-    padding-top: 20px;
-    margin-bottom: 0;
-    padding-bottom: 5px;
-    display: flex;
-    justify-content: flex-start;
+.detail-body-text p {
+    margin: 0 0 14px;
 }
 
-.back-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    /* Shape & Size */
-    padding: 8px 18px;
-    border-radius: 25px;
-    /* Pill shape */
-    border: 1px solid var(--cyan);
-    /* Neon Cyan Border */
-    background: transparent;
-    /* Text Styles */
+.detail-body-text h2,
+.detail-body-text h3 {
+    color: var(--cyan);
+    text-align: left;
+}
+
+.detail-body-text h2 {
+    font-size: 1.3rem;
+    line-height: 1.35;
+    margin: 26px 0 12px;
+}
+
+.detail-body-text h3 {
+    font-size: 1.08rem;
+    margin: 20px 0 10px;
+}
+
+.detail-body-text>ul,
+.detail-body-text>ol {
+    padding-left: 24px;
+    margin: 10px 0 16px;
+    text-align: left;
+}
+
+.detail-body-text>ul li,
+.detail-body-text>ol li {
+    margin-bottom: 8px;
+}
+
+.detail-body-text>ul li::marker,
+.detail-body-text>ol li::marker {
     color: var(--cyan);
     font-weight: 600;
-    text-transform: uppercase;
-    text-decoration: none;
-    font-size: 0.8rem;
-    letter-spacing: 0.5px;
-    /* Smooth Animation */
-    transition: all 0.3s ease;
 }
 
-.back-btn:hover {
-    background-color: var(--cyan);
-    /* Fills with Cyan */
-    color: #000;
-    /* Text turns black for contrast */
-    box-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
-    /* Glowing effect */
-    transform: translateX(-5px);
-    /* Moves slightly left */
-}
-
-/* 🟢 THE "AVAILABLE EVERYWHERE" ARROW */
-.back-btn i {
-    display: inline-block;
-    font-family: sans-serif !important;
-    font-weight: bold !important;
-    font-style: normal;
-    font-size: 1.1rem;
-    color: inherit;
-    margin: 0;
-    line-height: 1;
-    transform: translateY(-1px);
-    transition: transform 0.3s ease;
-}
-
-/* 🟢 INSERT THE ARROW MANUALLY */
-.back-btn i::before {
-    content: "←" !important;
-    /* Standard Unicode Left Arrow */
-}
-
-.back-btn:hover i {
-    transform: translate(-3px, -1px);
-    /* Arrow nudges left */
+.detail-body-text>ul li strong,
+.detail-body-text>ol li strong {
+    color: var(--cyan);
 }
 
 .detail-body-text a {
@@ -173,26 +135,54 @@
     box-shadow: 0 5px 15px rgba(0, 200, 255, 0.15);
 }
 
+/* --- Tables --- */
 .table-responsive {
     width: 100%;
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
     margin-bottom: 20px;
+}
+
+.table-responsive::-webkit-scrollbar {
+    height: 10px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: #2a2a2a;
+    border-radius: 8px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: #0dcaf0;
+    border-radius: 8px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background: #0b9ebc;
+}
+
+.custom-table,
+.inner-table {
+    border-collapse: collapse !important;
 }
 
 .custom-table {
     width: 70% !important;
     margin: 0 auto !important;
-    border-collapse: collapse !important;
-    background-color: #ffffff !important;
-    color: #000000 !important;
+    background-color: #fff !important;
+    color: #000 !important;
     font-size: 0.9em !important;
     text-align: left;
 }
 
 .custom-table th,
+.custom-table td,
+.inner-table th,
+.inner-table td {
+    border: 1px solid #000 !important;
+}
+
+.custom-table th,
 .custom-table td {
-    border: 1px solid #000000 !important;
     padding: 12px 15px !important;
     vertical-align: top !important;
 }
@@ -202,29 +192,53 @@
     text-align: center !important;
 }
 
+.custom-table li {
+    color: #000 !important;
+}
+
 .inner-table {
     width: 100% !important;
-    border-collapse: collapse !important;
     margin-bottom: 15px !important;
     text-align: center !important;
 }
 
 .inner-table th,
 .inner-table td {
-    border: 1px solid #000000 !important;
     padding: 8px 10px !important;
 }
 
+.blog-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    border: 1px solid rgba(0, 200, 255, 0.3);
+    text-align: left;
+}
+
+.blog-table th,
+.blog-table td {
+    border: 1px solid rgba(0, 200, 255, 0.25);
+    padding: 10px 14px;
+    vertical-align: top;
+}
+
+.blog-table th {
+    background: rgba(0, 200, 255, 0.1);
+    color: var(--cyan);
+    font-weight: 600;
+}
+
+/* --- Utility Classes --- */
 .section-title {
     text-align: justify;
-    margin: 20px 0 10px 0;
+    margin: 20px 0 10px;
     color: #0dcaf0;
     font-size: 1.2em;
     font-weight: bold;
 }
 
 .sub-title {
-    color: #cccccc;
+    color: #ccc;
     font-size: 0.85em;
     font-weight: normal;
     display: block;
@@ -253,37 +267,61 @@
     margin-bottom: 8px;
 }
 
-/* Custom Scrollbar for Table Wrapper */
-.table-responsive::-webkit-scrollbar {
-    height: 10px;
-    /* Increases the thickness of the horizontal scrollbar */
+/* --- Footer & Back Button --- */
+.detail-footer {
+    border-top: 1px solid rgba(0, 200, 255, 0.15);
+    padding: 20px 0 5px;
+    margin-bottom: 0;
+    display: flex;
+    justify-content: flex-start;
 }
 
-.table-responsive::-webkit-scrollbar-track {
-    background: #2a2a2a;
-    /* Dark background for the scrollbar track */
-    border-radius: 8px;
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 25px;
+    border: 1px solid var(--cyan);
+    background: transparent;
+    color: var(--cyan);
+    font-weight: 600;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 
-.table-responsive::-webkit-scrollbar-thumb {
-    background: #0dcaf0;
-    /* Bright cyan thumb to make it highly visible */
-    border-radius: 8px;
+.back-btn:hover {
+    background-color: var(--cyan);
+    color: #000;
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+    transform: translateX(-5px);
 }
 
-.table-responsive::-webkit-scrollbar-thumb:hover {
-    background: #0b9ebc;
-    /* Slightly darker cyan when hovered */
+.back-btn i {
+    display: inline-block;
+    font-family: sans-serif !important;
+    font-weight: bold !important;
+    font-style: normal;
+    font-size: 1.1rem;
+    color: inherit;
+    margin: 0;
+    line-height: 1;
+    transform: translateY(-1px);
+    transition: transform 0.3s ease;
 }
 
-.custom-table li {
-    color: #000000 !important;
+.back-btn i::before {
+    content: "←" !important;
 }
 
-/* ----------------------------------- */
-/* FLOATING SCROLL BUTTONS             */
-/* ----------------------------------- */
+.back-btn:hover i {
+    transform: translate(-3px, -1px);
+}
 
+/* --- Floating Scroll Buttons --- */
 .floating-scroll-btns {
     position: fixed;
     bottom: 90px;
@@ -292,18 +330,13 @@
     flex-direction: column;
     gap: 12px;
     z-index: 9999;
-    /* Keeps it above all other content */
 }
 
 .scroll-btn {
     background-color: rgba(10, 15, 25, 0.85);
-    /* Semi-transparent dark background */
     border: 2px solid #0dcaf0;
-    /* Cyan border */
     color: #0dcaf0;
-    /* Cyan icon */
     border-radius: 50%;
-    /* Perfect circle */
     width: 45px;
     height: 45px;
     display: flex;
@@ -311,13 +344,9 @@
     align-items: center;
     cursor: pointer;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
-    /* Heavy shadow for contrast */
-
-    /* Blurs the text behind the button so it doesn't clash */
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
-
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .scroll-btn svg {
@@ -326,21 +355,20 @@
     transition: transform 0.3s ease;
 }
 
-/* Hover Effects for Desktop */
 .scroll-btn:hover {
     background-color: #0dcaf0;
-    color: #000000;
+    color: #000;
     transform: translateY(-3px);
-    /* Slight lift effect */
     box-shadow: 0 6px 16px rgba(13, 202, 240, 0.4);
-    /* Cyan glowing shadow */
 }
 
+/* ===========================
+   MOBILE RESPONSIVE
+=========================== */
 @media screen and (max-width: 768px) {
     #detail-page-container {
-        margin-top: 15px !important;
-        margin-bottom: 15px !important;
         width: 90%;
+        margin-block: 15px !important;
     }
 
     .detail-content-wrapper {
@@ -356,12 +384,70 @@
 
     .detail-body-text {
         font-size: 0.85rem;
-        line-height: 1.7;
         text-align: left !important;
     }
 
     .detail-body-text p {
         margin-bottom: 20px;
+    }
+
+    .detail-body-text h2 {
+        font-size: 1.15rem;
+        margin: 22px 0 10px;
+    }
+
+    .section-title {
+        text-align: left;
+    }
+
+    .table-responsive {
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+    }
+
+    .custom-table,
+    .inner-table {
+        width: max-content !important;
+        min-width: 100% !important;
+        max-width: none !important;
+        table-layout: auto !important;
+    }
+
+    .custom-table {
+        font-size: 0.65em !important;
+        margin: 0 !important;
+    }
+
+    .custom-table th,
+    .custom-table td,
+    .inner-table th,
+    .inner-table td {
+        white-space: nowrap !important;
+    }
+
+    .custom-table th,
+    .custom-table td {
+        padding: 7px 9px !important;
+    }
+
+    .custom-table li {
+        font-size: 0.8em;
+    }
+
+    .inner-table {
+        font-size: 0.78em !important;
+    }
+
+    .inner-table th,
+    .inner-table td {
+        padding: 6px 8px !important;
+    }
+
+    .blog-table th,
+    .blog-table td {
+        padding: 8px 10px;
+        font-size: 0.85rem;
     }
 
     .back-btn {
@@ -371,67 +457,13 @@
 
     .back-btn i {
         font-size: 1.2rem !important;
-        transform: translateY(-1px);
     }
 
     .back-btn:hover i {
         transform: translate(-2px, -1px);
     }
 
-
-    /* ===========================
-       MOBILE TABLE
-       =========================== */
-
-    .table-responsive {
-        width: 100% !important;
-        max-width: 100% !important;
-        overflow-x: auto !important;
-        overflow-y: hidden !important;
-        -webkit-overflow-scrolling: touch;
-        margin-bottom: 20px;
-    }
-
-    .custom-table {
-        width: max-content !important;
-        min-width: 100% !important;
-        max-width: none !important;
-        table-layout: auto !important;
-        font-size: 0.65em !important;
-        margin: 0 !important;
-    }
-
-    .custom-table th,
-    .custom-table td {
-        padding: 7px 9px !important;
-        white-space: nowrap !important;
-        vertical-align: top !important;
-    }
-
-    .custom-table li {
-        font-size: 0.8em;
-    }
-
-    .inner-table {
-        width: max-content !important;
-        min-width: 100% !important;
-        max-width: none !important;
-        table-layout: auto !important;
-        font-size: 0.78em !important;
-    }
-
-    .inner-table th,
-    .inner-table td {
-        padding: 6px 8px !important;
-        white-space: nowrap !important;
-    }
-
-    .section-title {
-        text-align: left;
-    }
-
     .floating-scroll-btns {
-        bottom: 90px;
         right: 20px;
         gap: 10px;
     }
