@@ -6,13 +6,6 @@ from django.conf import settings
 GROUPS_CONFIG = {
     'blogging': ('Blogging', {'BlogPost', 'BlogPageImage', 'BlogCategory'}),
     'interview_files': ('Interview and Study Notes', {'InterviewFile'}),
-    'contact_feedback': ('Contact & Feedback', {'ContactMessage', 'Feedback'}),
-    'code_output': ('Code Output', {'CodeExecution', 'CodeExecution_C', 'UserSavedCCode'}),
-    'time_table': ('Time Table', {'ClassGroup', 'DayOfWeek', 'PeriodTime', 'Subject', 'Teacher', 'TimetableEntry'}),
-    'ai_tutor': ('AI Tutor', {'AITutorPage', 'AITool'}),
-    'homepage_management': ('Homepage Management', {'HomePage', 'Service', 'Technology', 'SocialSharePlatform'}),
-    'legal_pages': ('Legal Pages', {'PrivacyPolicy'}),
-    'accounts': ('Accounts', {'UserAccount'}),
     'erp_management': (
         'ERP Management',
         {
@@ -30,6 +23,13 @@ GROUPS_CONFIG = {
             'ERPAlert',
         },
     ),
+    'contact_feedback': ('Contact & Feedback', {'ContactMessage', 'Feedback'}),
+    'code_output': ('Code Output', {'CodeExecution', 'CodeExecution_C', 'UserSavedCCode'}),
+    'time_table': ('Time Table', {'ClassGroup', 'DayOfWeek', 'PeriodTime', 'Subject', 'Teacher', 'TimetableEntry'}),
+    'ai_tutor': ('AI Tutor', {'AITutorPage', 'AITool'}),
+    'homepage_management': ('Homepage Management', {'HomePage', 'Service', 'Technology', 'SocialSharePlatform'}),
+    'legal_pages': ('Legal Pages', {'PrivacyPolicy'}),
+    'accounts': ('Accounts', {'UserAccount'}),
 }
 OTP_LABELS = {'otp_static', 'otp_totp', 'otp_email'}
 
