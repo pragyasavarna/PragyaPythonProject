@@ -45,4 +45,7 @@ urlpatterns = [
     path("robots.txt", views.robots_txt, name="robots"),
     path("ads.txt", views.ads_txt, name="ads"),
     path('privacy-policy/', views.privacy_policy_view, name='privacy_policy'),
+    path('erp/', views.erp_dashboard, name='erp_dashboard'),
+    path('erp/module/<slug:module_slug>/', views.erp_module_view, name='erp_module_detail'),
+    path('erp/api/analytics/', views.erp_analytics_api, name='erp_analytics_api'),
 ]

@@ -1,0 +1,470 @@
+{% extends "master.html" %}
+{% load string_utils %}
+{% block title %}{% if module_title %}{{ module_title }} | {% endif %}PragyaSavarna ERP | Cognilume{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="../CSS/erp_dashboard.css">
+{% endblock %}
+
+{% block content %}
+<div class="erp-shell" id="erpRoot">
+
+  <!-- Mobile Drawer Backdrop -->
+  <div class="erp-overlay" id="erpOverlay"></div>
+
+  <!-- ===== LEFT SIDEBAR ===== -->
+  <aside class="erp-sidebar" id="erpSidebar" aria-label="ERP Navigation">
+    <div class="erp-brand">
+      <div class="erp-brand-icon">
+        {% if company_logo %}
+          <img src="{{ company_logo }}" alt="{{ company_name|default:'CHW FORGE' }}" class="erp-brand-img">
+        {% else %}
+          <span class="erp-icon" data-icon="gear"></span>
+        {% endif %}
+      </div>
+      <div class="erp-brand-text">
+        <h2>{{ company_name|default:"CHW FORGE PVT. LTD." }}</h2>
+        <span>{{ company_tagline|default:"Forging a Stronger Tomorrow" }}</span>
+      </div>
+      <button type="button" class="erp-collapse-btn" id="sidebarCollapseBtn" title="Collapse Sidebar" aria-label="Collapse Sidebar">
+        <span class="erp-icon" data-icon="chevrons-left"></span>
+      </button>
+      <button type="button" class="erp-close-btn" id="sidebarCloseBtn" title="Close Menu" aria-label="Close Menu">
+        <span class="erp-icon" data-icon="close"></span>
+      </button>
+    </div>
+
+    <div class="erp-nav" id="erpNavList">
+      <a href="{% url 'erp_dashboard' %}" class="erp-nav-item {% if not active_module %}active{% endif %}" data-label="Dashboard">
+        <span class="erp-icon" data-icon="home"></span>
+        <span class="nav-text">Dashboard</span>
+        <span class="erp-icon nav-arrow" data-icon="chevron-right"></span>
+      </a>
+
+      <div class="erp-nav-group" data-role-group="employee">
+        <p class="erp-nav-label">Employee Portal</p>
+        <a href="#profile" class="erp-nav-item" data-label="My Profile"><span class="erp-icon" data-icon="user"></span><span class="nav-text">My Profile</span></a>
+        <a href="#attendance" class="erp-nav-item" data-label="My Attendance"><span class="erp-icon" data-icon="clock"></span><span class="nav-text">My Attendance</span></a>
+        <a href="#tasks" class="erp-nav-item" data-label="My Tasks"><span class="erp-icon" data-icon="tasks"></span><span class="nav-text">My Tasks</span></a>
+        <a href="#leave" class="erp-nav-item" data-label="Leave Management"><span class="erp-icon" data-icon="calendar"></span><span class="nav-text">Leave Management</span></a>
+        <a href="#payslip" class="erp-nav-item" data-label="Payslip"><span class="erp-icon" data-icon="receipt"></span><span class="nav-text">Payslip</span></a>
+        <a href="#performance" class="erp-nav-item" data-label="Performance"><span class="erp-icon" data-icon="award"></span><span class="nav-text">Performance</span></a>
+      </div>
+
+      <div class="erp-nav-group" data-role-group="manager">
+        <p class="erp-nav-label">Operations</p>
+        <a href="{% url 'erp_module_detail' 'production' %}" class="erp-nav-item {% if active_module == 'production' %}active{% endif %}" data-label="Production"><span class="erp-icon" data-icon="factory"></span><span class="nav-text">Production</span></a>
+        <a href="{% url 'erp_module_detail' 'inventory' %}" class="erp-nav-item {% if active_module == 'inventory' %}active{% endif %}" data-label="Inventory"><span class="erp-icon" data-icon="boxes"></span><span class="nav-text">Inventory</span></a>
+        <a href="{% url 'erp_module_detail' 'purchase' %}" class="erp-nav-item {% if active_module == 'purchase' %}active{% endif %}" data-label="Purchase"><span class="erp-icon" data-icon="cart"></span><span class="nav-text">Purchase</span></a>
+        <a href="{% url 'erp_module_detail' 'sales' %}" class="erp-nav-item {% if active_module == 'sales' %}active{% endif %}" data-label="Sales"><span class="erp-icon" data-icon="tag"></span><span class="nav-text">Sales</span></a>
+        <a href="{% url 'erp_module_detail' 'quality' %}" class="erp-nav-item {% if active_module == 'quality' %}active{% endif %}" data-label="Quality Control"><span class="erp-icon" data-icon="shield"></span><span class="nav-text">Quality Control</span></a>
+        <a href="{% url 'erp_module_detail' 'maintenance' %}" class="erp-nav-item {% if active_module == 'maintenance' %}active{% endif %}" data-label="Maintenance"><span class="erp-icon" data-icon="wrench"></span><span class="nav-text">Maintenance</span></a>
+        <a href="{% url 'erp_module_detail' 'maintenance' %}" class="erp-nav-item" data-label="Machine Monitoring"><span class="erp-icon" data-icon="gauge"></span><span class="nav-text">Machine Monitoring</span></a>
+      </div>
+
+      <div class="erp-nav-group" data-role-group="manager">
+        <p class="erp-nav-label">Business</p>
+        <a href="{% url 'erp_module_detail' 'finance' %}" class="erp-nav-item {% if active_module == 'finance' %}active{% endif %}" data-label="Finance"><span class="erp-icon" data-icon="wallet"></span><span class="nav-text">Finance</span></a>
+        <a href="{% url 'erp_module_detail' 'hr' %}" class="erp-nav-item {% if active_module == 'hr' %}active{% endif %}" data-label="HR & Payroll"><span class="erp-icon" data-icon="users"></span><span class="nav-text">HR &amp; Payroll</span></a>
+        <a href="{% url 'erp_dashboard' %}#analytics" class="erp-nav-item" data-label="Reports & Analytics"><span class="erp-icon" data-icon="bar-chart"></span><span class="nav-text">Reports &amp; Analytics</span></a>
+        <a href="#crm" class="erp-nav-item" data-label="CRM"><span class="erp-icon" data-icon="handshake"></span><span class="nav-text">CRM</span></a>
+        <a href="#projects" class="erp-nav-item" data-label="Projects"><span class="erp-icon" data-icon="workflow"></span><span class="nav-text">Projects</span></a>
+        <a href="#settings" class="erp-nav-item" data-label="Settings"><span class="erp-icon" data-icon="sliders"></span><span class="nav-text">Settings</span></a>
+      </div>
+    </div>
+
+    <div class="erp-sidebar-footer">
+      <button type="button" class="erp-switch-btn" id="roleToggleBtn" title="Switch View">
+        <span class="erp-icon" data-icon="repeat"></span>
+        <span class="nav-text">Switch to Employee View</span>
+      </button>
+      <a href="{% url 'logout' %}" class="erp-logout-link" title="Log Out">
+        <span class="erp-icon" data-icon="logout"></span>
+        <span class="nav-text">Log Out</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN WORKSPACE ===== -->
+  <div class="erp-main">
+
+    <!-- Top Workspace Bar -->
+    <div class="erp-topbar">
+      <button type="button" class="erp-mobile-toggle" id="sidebarToggle" aria-label="Open Menu">
+        <span class="erp-icon" data-icon="menu"></span>
+      </button>
+
+      <div class="erp-search">
+        <span class="erp-icon" data-icon="search"></span>
+        <input type="text" id="erpGlobalSearch" placeholder="Search modules, orders, machines... (Ctrl + K)" autocomplete="off">
+        <kbd class="erp-kbd">Ctrl K</kbd>
+      </div>
+
+      <div class="erp-topbar-actions">
+        <button type="button" class="erp-icon-btn" id="notifBtn" title="Notifications" aria-label="Notifications">
+          <span class="erp-icon" data-icon="bell"></span>
+          <span class="erp-notif-dot"></span>
+        </button>
+        <button type="button" class="erp-icon-btn" id="fullscreenBtn" title="Fullscreen" aria-label="Fullscreen">
+          <span class="erp-icon" data-icon="expand"></span>
+        </button>
+        <div class="erp-user-pill">
+          <div class="erp-avatar">{{ user_display_name|default:"R"|slice:":1"|upper }}</div>
+          <div class="erp-user-meta">
+            <strong>{{ user_display_name|default:"Rohit Sharma" }}</strong>
+            <small>{{ user_role|default:"Managing Director" }}</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% if active_module %}
+    <!-- ===== SUB-MODULE DATA EXPLORER VIEW ===== -->
+    <section class="erp-card erp-module-panel">
+      <div class="card-header">
+        <div class="card-title-group">
+          <a href="{% url 'erp_dashboard' %}" class="erp-back-btn">
+            <span class="erp-icon" data-icon="chevrons-left"></span> Dashboard
+          </a>
+          <h2 class="cognilume-gradient-text erp-module-heading">{{ module_title }}</h2>
+        </div>
+        <span class="erp-count-badge">{{ records|length }} Records</span>
+      </div>
+
+      {% if records %}
+      <div class="erp-table-wrap">
+        <table class="erp-table" id="erpModuleTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Record Summary</th>
+              <th>Status / Meta</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for rec in records %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td><strong>{{ rec }}</strong></td>
+              <td>
+                <span class="erp-status-pill">
+                  {% if rec.status %}{{ rec.status }}{% elif rec.current_stage %}{{ rec.current_stage }}{% elif rec.result %}{{ rec.result }}{% elif rec.category %}{{ rec.category }}{% elif rec.department %}{{ rec.department }}{% else %}Active{% endif %}
+                </span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="erp-empty-state">
+        <span class="erp-icon erp-empty-icon" data-icon="boxes"></span>
+        <h4>No records in {{ module_title }} yet</h4>
+        <p>Add entries from the Django Admin panel under <strong>ERP Management</strong> to see live data here.</p>
+      </div>
+      {% endif %}
+    </section>
+
+    {% else %}
+    <!-- ===== MAIN ERP DASHBOARD ===== -->
+
+    <!-- Hero Banner -->
+    <section class="erp-hero" {% if hero_banner %}data-bg="{{ hero_banner }}"{% endif %}>
+      <div class="erp-hero-left">
+        <span class="erp-hero-badge">ENTERPRISE COMMAND CENTER</span>
+        <h1 class="cognilume-gradient-text">{{ erp_title|default:"PRAGYASAVARNA ERP" }}</h1>
+        <p>{{ erp_subtitle|default:"Integrated. Intelligent. Future-Ready." }}</p>
+      </div>
+      <div class="erp-hero-right">
+        <h3>Smart Manufacturing.<br><span>Greater Productivity.</span></h3>
+      </div>
+    </section>
+
+    <!-- KPI Cards Row -->
+    <section class="erp-kpi-grid">
+      <article class="erp-card kpi-card">
+        <div class="kpi-icon cyan"><span class="erp-icon" data-icon="gear"></span></div>
+        <div class="kpi-info">
+          <span class="kpi-label">Total Production</span>
+          <strong class="kpi-value">{{ kpis.total_production }}</strong>
+          <small class="kpi-trend up"><span class="erp-icon" data-icon="arrow-up"></span> {{ kpis.production_growth }} vs last month</small>
+        </div>
+      </article>
+
+      <article class="erp-card kpi-card">
+        <div class="kpi-icon green"><span class="erp-icon" data-icon="cart"></span></div>
+        <div class="kpi-info">
+          <span class="kpi-label">Total Sales</span>
+          <strong class="kpi-value">{{ kpis.total_sales }}</strong>
+          <small class="kpi-trend up"><span class="erp-icon" data-icon="arrow-up"></span> {{ kpis.sales_growth }} vs last month</small>
+        </div>
+      </article>
+
+      <article class="erp-card kpi-card">
+        <div class="kpi-icon amber"><span class="erp-icon" data-icon="boxes"></span></div>
+        <div class="kpi-info">
+          <span class="kpi-label">Inventory Value</span>
+          <strong class="kpi-value">{{ kpis.inventory_value }}</strong>
+          <small class="kpi-trend up"><span class="erp-icon" data-icon="arrow-up"></span> {{ kpis.inventory_growth }} vs last month</small>
+        </div>
+      </article>
+
+      <article class="erp-card kpi-card">
+        <div class="kpi-icon purple"><span class="erp-icon" data-icon="tasks"></span></div>
+        <div class="kpi-info">
+          <span class="kpi-label">Pending Orders</span>
+          <strong class="kpi-value">{{ kpis.pending_orders }}</strong>
+          <small class="kpi-trend up"><span class="erp-icon" data-icon="arrow-up"></span> {{ kpis.orders_growth }} vs last month</small>
+        </div>
+      </article>
+    </section>
+
+    <!-- Middle Row: Production Tracker + Analytics + Alerts -->
+    <section class="erp-mid-grid">
+      <!-- Production Tracker -->
+      <article class="erp-card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h3>Production Tracker</h3>
+            <span class="live-badge"><span class="live-dot"></span> Live</span>
+          </div>
+          <a href="{% url 'erp_module_detail' 'production' %}" class="card-link">View Details &rarr;</a>
+        </div>
+
+        <div class="stepper">
+          {% for stage in tracker.stages %}
+          <div class="step-item {{ stage.status }}">
+            <div class="step-circle">
+              {% if stage.status == 'done' %}
+                <span class="erp-icon" data-icon="check"></span>
+              {% elif stage.status == 'active' %}
+                <span class="erp-icon" data-icon="clock"></span>
+              {% else %}
+                <span class="erp-icon" data-icon="chevron-right"></span>
+              {% endif %}
+            </div>
+            <span class="step-name">{{ stage.name }}</span>
+            <small class="step-pct">
+              {% if stage.pct > 0 %}({{ stage.pct }}%){% else %}(Pending){% endif %}
+            </small>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="active-order-box">
+          <div class="order-thumb">
+            {% if tracker.product_image %}
+              <img src="{{ tracker.product_image }}" alt="{{ tracker.product_name }}" class="order-thumb-img">
+            {% else %}
+              <span class="erp-icon" data-icon="flame"></span>
+              <span>FORGING LINE</span>
+            {% endif %}
+          </div>
+          <div class="order-details">
+            <h4>Order #{{ tracker.order_number }}</h4>
+            <p>Product: <strong>{{ tracker.product_name }}</strong></p>
+            <p>Target: {{ tracker.target_qty }} pcs &nbsp;|&nbsp; Produced: {{ tracker.produced_qty }} pcs</p>
+            <div class="progress-row">
+              <div class="progress-track">
+                <div class="progress-fill" data-progress="{{ tracker.completion_pct }}"></div>
+              </div>
+              <span class="progress-pct">{{ tracker.completion_pct }}%</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Production Analytics -->
+      <article class="erp-card" id="analytics">
+        <div class="card-header">
+          <h3>Production Analytics</h3>
+          <div class="card-controls">
+            <span class="legend-chip purple"><i></i> Target</span>
+            <span class="legend-chip cyan"><i></i> Actual</span>
+            <select class="erp-select" id="analyticsPeriod" aria-label="Analytics Period">
+              <option value="month" selected>This Month</option>
+              <option value="quarter">This Quarter</option>
+              <option value="year">This Year</option>
+            </select>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="productionChart"></canvas>
+          <div class="chart-tooltip" id="productionTooltip"></div>
+        </div>
+      </article>
+
+      <!-- Alerts & Notifications -->
+      <article class="erp-card" id="alerts">
+        <div class="card-header">
+          <h3>Alerts &amp; Notifications</h3>
+          <a href="{% url 'erp_module_detail' 'maintenance' %}" class="card-link">View All &rarr;</a>
+        </div>
+        <div class="alerts-list">
+          {% for alert in alerts %}
+          <div class="alert-item {{ alert.severity }}">
+            <div class="alert-icon">
+              {% if alert.severity == 'critical' %}<span class="erp-icon" data-icon="alert"></span>
+              {% elif alert.severity == 'warning' %}<span class="erp-icon" data-icon="warning"></span>
+              {% elif alert.severity == 'success' %}<span class="erp-icon" data-icon="check"></span>
+              {% else %}<span class="erp-icon" data-icon="info"></span>{% endif %}
+            </div>
+            <div class="alert-body">
+              <strong>{{ alert.title }}</strong>
+              <span>{{ alert.message }}</span>
+            </div>
+            <small class="alert-time">{{ alert.time_ago }}</small>
+          </div>
+          {% endfor %}
+        </div>
+      </article>
+    </section>
+
+    <!-- Lower Row: Inventory + Sales + Finance + HR -->
+    <section class="erp-lower-grid">
+      <!-- Inventory Overview -->
+      <article class="erp-card">
+        <div class="card-header">
+          <h3>Inventory Overview</h3>
+        </div>
+        <div class="inventory-flex">
+          <div class="donut-wrap">
+            <canvas id="inventoryChart"></canvas>
+            <div class="donut-center">
+              <strong>{{ inventory_split.total_lakhs }}</strong>
+              <span>Total Value</span>
+            </div>
+            <div class="chart-tooltip" id="inventoryTooltip"></div>
+          </div>
+          <ul class="inventory-legend">
+            <li><span class="dot cyan"></span> Raw Material <strong>{{ inventory_split.raw }}%</strong></li>
+            <li><span class="dot purple"></span> In Process <strong>{{ inventory_split.wip }}%</strong></li>
+            <li><span class="dot amber"></span> Finished Goods <strong>{{ inventory_split.finished }}%</strong></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Sales Performance -->
+      <article class="erp-card">
+        <div class="card-header">
+          <h3>Sales Performance</h3>
+          <select class="erp-select" id="salesPeriod" aria-label="Sales Period">
+            <option value="current" selected>This Year</option>
+            <option value="previous">Last Year</option>
+          </select>
+        </div>
+        <div class="chart-box sm">
+          <canvas id="salesChart"></canvas>
+          <div class="chart-tooltip" id="salesTooltip"></div>
+        </div>
+      </article>
+
+      <!-- Financial Summary -->
+      <article class="erp-card">
+        <div class="card-header">
+          <h3>Financial Summary</h3>
+          <select class="erp-select" id="financePeriod" aria-label="Finance Period">
+            <option value="month" selected>This Month</option>
+            <option value="quarter">This Quarter</option>
+          </select>
+        </div>
+        <div class="finance-stats">
+          <div>
+            <span>Revenue</span>
+            <strong>{{ finance.revenue }}</strong>
+            <small class="up">&uarr; 12.3%</small>
+          </div>
+          <div>
+            <span>Expenses</span>
+            <strong>{{ finance.expenses }}</strong>
+            <small class="up">&uarr; 8.1%</small>
+          </div>
+          <div>
+            <span>Profit</span>
+            <strong>{{ finance.profit }}</strong>
+            <small class="up">&uarr; 16.8%</small>
+          </div>
+        </div>
+        <div class="chart-box xs">
+          <canvas id="financeChart"></canvas>
+          <div class="chart-tooltip" id="financeTooltip"></div>
+        </div>
+      </article>
+
+      <!-- HR Overview -->
+      <article class="erp-card">
+        <div class="card-header">
+          <h3>HR Overview</h3>
+          <a href="{% url 'erp_module_detail' 'hr' %}" class="card-link">View Details &rarr;</a>
+        </div>
+        <div class="hr-stack">
+          <div class="hr-row">
+            <div class="hr-icon cyan"><span class="erp-icon" data-icon="users"></span></div>
+            <div>
+              <span>Total Employees</span>
+              <strong>{{ hr.total_employees }}</strong>
+            </div>
+          </div>
+          <div class="hr-row">
+            <div class="hr-icon green"><span class="erp-icon" data-icon="user-check"></span></div>
+            <div>
+              <span>Present Today</span>
+              <strong>{{ hr.present_today }} <small>({{ hr.attendance_pct }}%)</small></strong>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Bottom Row: Manager Insights + Advanced Features + CTA -->
+    <section class="erp-bottom-grid">
+      <article class="erp-card" id="managerInsightsCard">
+        <div class="card-header">
+          <h3 class="card-title-icon"><span class="erp-icon text-amber" data-icon="bulb"></span> Manager Insights</h3>
+        </div>
+        <ul class="insights-list">
+          {% for insight in manager_insights %}
+          <li><span class="erp-icon" data-icon="check-circle"></span> {{ insight }}</li>
+          {% endfor %}
+        </ul>
+      </article>
+
+      <article class="erp-card">
+        <div class="card-header">
+          <h3>Advanced Features</h3>
+        </div>
+        <div class="features-grid">
+          {% for feat in advanced_features %}
+          <div class="feature-tile">
+            <span class="erp-icon" data-icon="{{ feat.icon }}"></span>
+            <span>{{ feat.label }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </article>
+
+      <article class="erp-card erp-cta-card">
+        <span class="cta-tag">COGNILUME ENTERPRISE</span>
+        <h3 class="cognilume-gradient-text">{{ erp_title|default:"PRAGYASAVARNA ERP" }}</h3>
+        <p>Powering Growth for <strong>{{ company_name|default:"CHW FORGE PVT. LTD." }}</strong></p>
+        <a href="{% url 'erp_module_detail' 'production' %}" class="cta-btn">Scale Smarter &rarr;</a>
+      </article>
+    </section>
+
+    {{ chart_data|json_script:"erp-chart-data" }}
+    {% endif %}
+
+    <!-- Status Bar -->
+    <div class="erp-status-bar">
+      <span>{{ company_name|default:"CHW FORGE PVT. LTD." }} &nbsp;|&nbsp; {{ erp_title|default:"PRAGYASAVARNA ERP" }} v1.0</span>
+      <span class="status-online"><span class="live-dot"></span> System Online &nbsp;|&nbsp; Last Sync: {{ last_sync|default:"Just now" }}</span>
+      <span>Innovation &nbsp;|&nbsp; Efficiency &nbsp;|&nbsp; Excellence</span>
+    </div>
+
+  </div>
+</div>
+
+{% block extra_jss %}
+<script src="../JavaScript/erp_dashboard.js"></script>
+{% endblock %}
+{% endblock %}

@@ -13,6 +13,23 @@ GROUPS_CONFIG = {
     'homepage_management': ('Homepage Management', {'HomePage', 'Service', 'Technology', 'SocialSharePlatform'}),
     'legal_pages': ('Legal Pages', {'PrivacyPolicy'}),
     'accounts': ('Accounts', {'UserAccount'}),
+    'erp_management': (
+        'ERP Management',
+        {
+            'ERPCompanySettings',
+            'ERPVendor',
+            'ERPInventoryItem',
+            'ERPPurchaseOrder',
+            'ERPProductionOrder',
+            'ERPQualityInspection',
+            'ERPMachine',
+            'ERPSalesOrder',
+            'ERPFinancialRecord',
+            'ERPEmployee',
+            'ERPAttendance',
+            'ERPAlert',
+        },
+    ),
 }
 OTP_LABELS = {'otp_static', 'otp_totp', 'otp_email'}
 
